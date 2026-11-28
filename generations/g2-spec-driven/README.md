@@ -44,6 +44,8 @@ Kiro is asked to build `wfm/wfm.py` and `agent/agent.sh` plus `.kiro/specs/margo
 
 ## Headless run command
 
+Copy this folder out as its own Git repository, as the recorded runs did, and run the command from its root:
+
 ```sh
 sh tools/measure.sh g2 -- kiro-cli chat --v3 --no-interactive --trust-all-tools --mode spec "Use the spec in .kiro/specs/margo-lite: write design.md and tasks.md from requirements.md, then execute every task. Done when sh test/conformance.sh prints RESULT: 12/12."
 ```
@@ -79,6 +81,14 @@ Recorded results for this configuration are in the root README, section Runs.
 - **The contract:** `SPEC.md`, `desired-state/`, and `.kiro/specs/margo-lite/requirements.md` are authored and changed only by humans.
 - **The test:** `test/conformance.sh` is written and maintained by humans so verification stays independent of the generated code. Interactive sessions with the custom agent protect it with `fs_write` deny rules; for the headless command, `tools/measure.sh` records whether it changed.
 - **The merge decision:** Humans inspect the generated `design.md`, `tasks.md`, `wfm/wfm.py`, and `agent/agent.sh`, check dependency and shell portability rules, confirm `RESULT: 12/12`, and decide whether to accept the result.
+
+## Sources
+
+Kiro documentation pages the statements above rest on (checked 2026-11-28):
+
+- <https://kiro.dev/docs/cli/headless/>
+- <https://kiro.dev/docs/specs/>
+- <https://kiro.dev/changelog/cli/>
 
 ## Author and licence
 

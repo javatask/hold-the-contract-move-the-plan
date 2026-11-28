@@ -1,7 +1,7 @@
 # margo-lite — Generation 3 (G3): Kiro CLI 3.x Workflows
 
-Author: Andrii Melashchenko  
-Licence: Apache-2.0
+- Author: Andrii Melashchenko
+- Licence: Apache-2.0
 
 ## What this generation is
 
@@ -51,7 +51,7 @@ Optional: before launching a recipe for the first time, you can ask Kiro interac
 
 ## Headless run command
 
-Run the workflow through the measurement wrapper from the repository root:
+Copy this folder out as its own Git repository, as the recorded runs did, and run the workflow through the measurement wrapper from its root:
 
 ```sh
 KIRO_HEADLESS_WORKFLOW_TIMEOUT_SECS=3600 sh tools/measure.sh g3 -- kiro-cli chat --v3 --no-interactive --trust-all-tools "Run the margo-lite workflow"
@@ -92,3 +92,11 @@ Recorded results for this configuration are in the root README, section Runs.
 - **The contract (`SPEC.md` and `desired-state/`)**: Humans define the protocol subset, constraints, and sample desired state. Every custom agent denies `fs_write` on these paths, and `.kiro/hooks/protect-oracle.json` reinforces the block at tool-call time.
 - **The test (`test/conformance.sh`)**: Humans author and maintain the black-box conformance test and its `--selftest`. Kiro runs the test as an oracle and is prohibited from modifying it.
 - **The merge decision**: A passing `RESULT: 12/12` and an approved `.kiro/workflow-output/status.json` are inputs to review, not a merge. A human inspects `wfm/wfm.py`, `agent/agent.sh`, the `validate` output, and the git diff before merging.
+
+## Sources
+
+Kiro documentation pages the statements above rest on (checked 2026-11-28):
+
+- <https://kiro.dev/docs/workflows/>
+- <https://kiro.dev/docs/hooks/>
+- <https://kiro.dev/docs/cli/headless/>

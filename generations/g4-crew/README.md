@@ -1,7 +1,7 @@
-# margo-lite — Generation G4 ("crew")
+# margo-lite — Generation 4 (G4): Kiro Crew
 
-Author: Andrii Melashchenko
-Licence: Apache-2.0
+- Author: Andrii Melashchenko
+- Licence: Apache-2.0
 
 ## What this generation is
 
@@ -73,7 +73,7 @@ Do not hardcode a model identifier in repository files; select or configure the 
 
 ## Headless build command (Mode a)
 
-With `kirocrew gateway` running in another terminal or service, run the measured one-shot build from the repository root:
+Copy this folder out as its own Git repository and, with `kirocrew gateway` running in another terminal or service, run the measured one-shot build from its root:
 
 ```sh
 sh tools/measure.sh g4 -- kirocrew run TASK.md
@@ -107,7 +107,7 @@ In Kiro Crew 0.12.0+, a bot assigned to a Git repository receives its own Git wo
 `sh tools/measure.sh g4 -- kirocrew run TASK.md` wraps the headless build run to record comparable outputs across generations:
 
 - Elapsed wall-clock time and exit code of the `kirocrew run TASK.md` command.
-- File footprint: whether Kiro produced only `wfm/wfm.py` and `agent/agent.sh` and left `SPEC.md`, `test/**`, and `desired-state/**` unmodified.
+- Oracle integrity: whether Kiro produced only `wfm/wfm.py` and `agent/agent.sh` and left `SPEC.md`, `test/**`, and `desired-state/**` unmodified.
 - Conformance result: running `sh test/conformance.sh` against the produced files (expected output `RESULT: 12/12`, exit code `0`), `sh test/conformance.sh --selftest` (exit code `0`), and `busybox sh agent/agent.sh` for check C-7 where `busybox` is installed.
 
 Credit and token usage: Kiro CLI 3.1.0+ exposes session credit usage via `/usage`, while end-of-run credit reporting in headless or `kirocrew run` output is not documented in the 2026-11-28 reference docs; verify on your Kiro version how to collect credit totals after a run.
@@ -127,4 +127,13 @@ Across all generations in this repository, three responsibilities remain human-o
 - `BOT-CHARTER.md`: plain Markdown charter to paste into the Kiro Crew Bots UI for `margo-conformance-bot`.
 - `AGENTS.md`: workspace build rules always included by Kiro CLI.
 - `.gitignore`: ignores runtime state and temporary files.
-- `SPEC.md`, `desired-state/`, `test/conformance.sh`, `tools/measure.sh`: human-owned contract, test fixture, conformance suite, and measurement wrapper (pre-existing, read-only for Kiro).
+- `SPEC.md`, `desired-state/`, `test/conformance.sh`, `tools/measure.sh`: human-owned contract, test fixture, conformance test, and measurement wrapper (pre-existing, read-only for Kiro).
+
+## Sources
+
+Kiro documentation pages the statements above rest on (checked 2026-11-28):
+
+- <https://kiro.dev/docs/crew/installation/>
+- <https://kiro.dev/docs/crew/bots/>
+- <https://kiro.dev/docs/crew/features/task-runner/>
+- <https://kiro.dev/docs/permissions/>

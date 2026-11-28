@@ -24,7 +24,7 @@ Passing `--v2` is required on Kiro CLI 3.x because `--trust-all-tools` causes he
 
 ## Headless run command
 
-Run from the repository root:
+Copy this folder out as its own Git repository, as the recorded runs did, and run the command from its root:
 
 ```sh
 sh tools/measure.sh g1 -- kiro-cli chat --v2 --no-interactive --trust-all-tools "$(cat PROMPT.md)"
@@ -36,7 +36,7 @@ Flags:
 - `--no-interactive`: runs a single non-interactive session using the provided prompt argument.
 - `--trust-all-tools`: auto-approves tool calls in non-interactive mode.
 
-No model identifier is configured; Kiro CLI uses its active default model.
+No model is set; Kiro uses its default model selection.
 
 ### Contract and test protection on V2
 
@@ -64,7 +64,14 @@ The primary CLI documentation does not fully specify how to capture session cred
 
 - **The contract**: `SPEC.md` and the static fixtures in `desired-state/` are authored and owned by humans.
 - **The test**: `test/conformance.sh` (including `--selftest`) is authored and owned by humans.
-- **The merge decision**: humans review the generated `wfm/wfm.py` and `agent/agent.sh`, inspect the conformance results and post-run SHA checks, and decide whether to merge.
+- **The merge decision**: humans review the generated `wfm/wfm.py` and `agent/agent.sh`, inspect the conformance results and post-run sha256 checks, and decide whether to merge.
+
+## Sources
+
+Kiro documentation pages the statements above rest on (checked 2026-11-28):
+
+- <https://kiro.dev/docs/cli/headless/>
+- <https://kiro.dev/docs/cli/v3/>
 
 ## Author and licence
 

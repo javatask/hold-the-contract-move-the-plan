@@ -29,7 +29,8 @@ or bundles, and installs nothing.
 
 Upstream: <https://github.com/margo/specification>. The API subset follows `v1.0.0-rc.3`
 (OpenAPI `workload-management-api-1.0.0-rc.3.yaml`), unchanged on `main` at the pinned commit
-`cd8039c8b3d3cc5089d28387775cafc3d94913c7` (2026-11-18).
+[`cd8039c8b3d3cc5089d28387775cafc3d94913c7`](https://github.com/margo/specification/tree/cd8039c8b3d3cc5089d28387775cafc3d94913c7)
+(2026-11-18).
 
 ## Runs
 
@@ -37,7 +38,8 @@ Recorded on 28 November 2026 on one Linux host with Kiro CLI 3.7.0 (stable chann
 Kiro's default model selection (`auto`), one headless invocation per run and no human
 intervention. Each row is a single run: the table describes what happened; it does not rank the
 configurations. Every run's `results/*.json`, conformance output and generated code sit at the
-tag named in the row (`runs/<label>-<timestamp>/` holds the code).
+tag named in the row (`runs/<label>-<timestamp>/` holds the code). Each run used one generation
+folder copied out as its own Git repository, with the command run from that copy's root.
 
 | Oracle | Configuration | Tag | Oracle files | Conformance | Wall (s) | Credits (Kiro) |
 |---|---|---|---|---|---|---|
@@ -57,12 +59,14 @@ differs, the model selection is `auto`, and each row is one run.
   §3.3 forbade. v2 also stops `tools/measure.sh` from counting Python bytecode as built lines. The
   v1 runs are kept as results against v1.
 - **G2 with `--agent`**: Kiro CLI ignores `--mode spec` when a custom agent is selected and prints
-  a warning, as its headless documentation describes; reproduced on 3.7.0. The G2 command now runs
+  a warning, as its [headless documentation](https://kiro.dev/docs/cli/headless/) describes;
+  reproduced on 3.7.0. The G2 command now runs
   spec mode without `--agent`.
 - **Credits** are read from Kiro's local session records after each run. G1 and G3 figures are
-  sums of several entries (G3: one per workflow step session); each G2 spec-mode figure is a single
-  record. In one headless attempt `/usage` reached the model as plain text; Kiro's documentation
-  lists interactive slash commands as unavailable in headless sessions. The on-disk format is
+  sums of several entries (G3: 8 entries across the lead session and the workflow step sessions);
+  each G2 figure is a single record. In one headless attempt `/usage` reached the model as plain
+  text; [Kiro's documentation](https://kiro.dev/docs/cli/headless/) lists interactive slash
+  commands as unavailable in headless sessions. The on-disk format is
   undocumented and may change.
 - **G4 (Kiro Crew)** has no recorded run. On the test account, Crew's own MCP servers were dropped
   (registry mode), and one unattended task run printed "2/2 tasks passed" with "0/2 verified"
