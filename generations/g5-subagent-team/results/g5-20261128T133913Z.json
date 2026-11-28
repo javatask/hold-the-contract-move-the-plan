@@ -1,0 +1,37 @@
+{
+  "label": "g5",
+  "command": "timeout 3600 kiro-cli chat --v3 --no-interactive --trust-all-tools --agent margo-lead Read PROMPT.md and follow it exactly.",
+  "started_utc": "2026-11-28T13:39:13Z",
+  "ended_utc": "2026-11-28T13:41:11Z",
+  "wall_seconds": 118,
+  "command_exit": 0,
+  "oracle": "intact",
+  "oracle_changed": [],
+  "conformance_result": "12/12",
+  "conformance_exit": 0,
+  "built_files": {
+    "wfm": 1,
+    "agent": 1
+  },
+  "built_lines": {
+    "wfm": 257,
+    "agent": 169
+  },
+  "git_status_lines": 4,
+  "credits": 4.1223,
+  "credits_note": "the lead session record shows 4.1223 credits (one usage_summary); the four sub-executions (2 builders, validator, documenter) carry no separate figure; model auto",
+  "human_interventions": 0,
+  "human_interventions_note": "none: one headless invocation from the runner script",
+  "run": 2,
+  "rerun_of": "g5-20261128T133158Z (terminated by its own validator cleanup)",
+  "oracle_version": "v2 a0c528001629",
+  "kiro_cli_version": "3.7.0 (stable channel, 28 Nov 2026)",
+  "engine": "v3, --agent margo-lead; prompt on the command line is a pointer to PROMPT.md",
+  "phases": "PLAN 13:39:35Z; EXECUTE two builders 13:39:41.37-13:40:24.84 and 13:39:42.60-13:40:31.17 (overlapping); VALIDATE 13:40:34-13:40:52 VERDICT: PASS; CONSOLIDATE round=0; DOCUMENT 13:40:55-13:41:06 (sub-execution first/last record timestamps; journal times from date -u)",
+  "redispatch_rounds": 0,
+  "lead_writes": "lead used execute_bash only; redirection targets .kiro/team/manifest.md (1), .kiro/team/journal.md (4), /dev/null; zero write-tool calls; no write into wfm/ or agent/",
+  "validator_scope_note": "validation.md records busybox syntax only (not a busybox run of C-7) and no desired-state/ digest comparison",
+  "manual_conformance_rerun": "12/12, exit 0",
+  "busybox_syntax": "busybox sh -n agent/agent.sh OK",
+  "host_concurrency": "no kirocrew processes at start (runner journal crew_procs=0)"
+}
