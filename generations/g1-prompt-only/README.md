@@ -2,13 +2,12 @@
 
 ## What this generation is
 
-Generation 1 (G1) is the prompt-only configuration on the Kiro CLI V2 classic harness. The plan lives in a single prompt (`PROMPT.md`) paired with an always-included workspace rules file (`AGENTS.md`). This generation uses no specs, no Workflows, no custom agents, and no hooks.
+Generation 1 (G1) is the prompt-only configuration on the Kiro CLI V2 harness (`--v2`). The plan lives in a single prompt (`PROMPT.md`) paired with an always-included workspace rules file (`AGENTS.md`). This generation uses no specs, no Workflows, no custom agents, and no hooks.
 
 Kiro reads `SPEC.md`, builds `wfm/wfm.py` and `agent/agent.sh`, and runs `sh test/conformance.sh` until all 12 checks pass.
 
 ## Target Kiro version range
 
-- Kiro CLI 2.x (V2 classic harness).
 - Kiro CLI 3.x (documented through 3.6.x) with `--v2` passed explicitly to select the V2 harness. The recorded runs used Kiro CLI 3.7.0 (see the root README).
 
 Passing `--v2` is required on Kiro CLI 3.x because `--trust-all-tools` causes headless runs without an explicit harness flag to take the interactive default (V3 on machines that can run it).
@@ -32,7 +31,7 @@ sh tools/measure.sh g1 -- kiro-cli chat --v2 --no-interactive --trust-all-tools 
 
 Flags:
 
-- `--v2`: selects the Kiro CLI V2 classic harness.
+- `--v2`: selects the Kiro CLI V2 harness.
 - `--no-interactive`: runs a single non-interactive session using the provided prompt argument.
 - `--trust-all-tools`: auto-approves tool calls in non-interactive mode.
 
@@ -60,9 +59,9 @@ The primary CLI documentation does not fully specify how to capture session cred
 - `PROMPT.md`: the single instruction passed to `kiro-cli chat`.
 - `.gitignore`: ignores `.agent-state/`, `results/*.log`, and `__pycache__/`.
 
-## Evolution step
+## This step
 
-G1 is the first step and builds on nothing; G0 (`reference/`) is the reference build, not a step. The plan lives in one prompt plus `AGENTS.md`. Reason: design, the smallest place a plan can live. On oracle v1 its run did not flag the §3.3 / C-10 conflict that three other runs flagged (`run-g1-2026-11-28`). See [EVOLUTION.md](../../EVOLUTION.md).
+Step 1, the first step; it builds on nothing, and G0 (`reference/`) is the reference build, not a step. The part of the plan that becomes an artefact is the context: one prompt plus `AGENTS.md`; the plan itself stays in the model's turn. Reason (design): low ceremony. Observed: G1's v1 final report did not mention the §3.3 / C-10 conflict (check C-10 needs removal reports that `SPEC.md` §3.3 forbade), which three other v1 runs flagged (`run-g1-2026-11-28`; the final reports are kept in the author's session records, not in the tags). See [EVOLUTION.md](../../EVOLUTION.md).
 
 ## What stays human
 

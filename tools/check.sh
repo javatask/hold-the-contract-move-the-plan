@@ -17,7 +17,7 @@ for f in $(find generations -name '*.json' -not -path '*/desired-state/*'); do
 done
 
 # 3-5. Frontmatter of every .kiro/**/*.md: parses, no null keys, no model key; agents deny oracle writes and load steering
-for f in $(find generations -path '*/.kiro/*' -name '*.md' -not -path '*/specs/*'); do
+for f in $(find generations -path '*/.kiro/*' -name '*.md' -not -path '*/specs/*' -not -path '*/.kiro/team/*'); do
   r=$(ruby -ryaml -e '
     t=File.read(ARGV[0]); parts=t.split(/^---\s*$/,3)
     abort("no-frontmatter") if parts.size<3

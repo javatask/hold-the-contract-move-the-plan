@@ -76,9 +76,9 @@ Flag notes:
 
 Recorded results for this configuration are in the root README, section Runs.
 
-## Evolution step
+## This step
 
-Builds on G1; moves the plan from a prompt into human EARS requirements plus a design and task list Kiro writes before code. Reason: design, so a reviewer can read the plan before the build. Observed: with `--agent` set, Kiro CLI ignored spec mode (`run-g2-2026-11-28`); both G2 runs on oracle v1 flagged the §3.3 / C-10 conflict in their final reports (`run-g2-2026-11-28`, `run-g2-2026-11-28-r2`). See [EVOLUTION.md](../../EVOLUTION.md).
+Step 2. Builds on G1; changes: the requirements, design and tasks become files (human EARS requirements; Kiro-written design and task list). Reason (design, external): [Kiro Specs](https://kiro.dev/docs/specs/) describes reviewing requirements and design before code. Observed: with `--agent` set, Kiro CLI ignored spec mode (`run-g2-2026-11-28`). Also observed: both G2 runs on oracle v1 flagged the §3.3 / C-10 conflict (check C-10 needs removal reports that `SPEC.md` §3.3 forbade) in their final reports (`run-g2-2026-11-28`, which ran with `--agent` and so not in spec mode, and `run-g2-2026-11-28-r2`); this is reported per run, not attributed to spec mode, and the reports are kept in the author's session records, not in the tags. See [EVOLUTION.md](../../EVOLUTION.md).
 
 ## What stays human
 

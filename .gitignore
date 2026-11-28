@@ -1,4 +1,4 @@
 .agent-state/
 __pycache__/
-results/*.log
+**/results/*.log
 .DS_Store

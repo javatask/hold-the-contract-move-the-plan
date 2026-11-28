@@ -1,3 +1,5 @@
+> **Not part of the series: this configuration could not run on the account used (see status).**
+
 # margo-lite — Generation 4 (G4): Kiro Crew
 
 - Author: Andrii Melashchenko
@@ -7,11 +9,11 @@
 
 This directory configures Generation G4 ("crew") of the `margo-lite` teaching toy using Kiro Crew.
 
-No G4 run is recorded yet; the root README, section Runs, says why. Kiro Crew runs a local Gateway (`http://localhost:5476`) that drives `kiro-cli` over the Agent Client Protocol (`acp`).
+No G4 run is recorded; see Status below and the root README, section Runs. Kiro Crew runs a local Gateway (`http://localhost:5476`) that drives `kiro-cli` over the Agent Client Protocol (`acp`).
 
 This generation covers two operating modes against the same contract (`SPEC.md`) and black-box test (`test/conformance.sh`):
 
-1. **One-shot Task Runner build (measured headless)**: `kirocrew run TASK.md` instructs Crew's Task Runner to build `wfm/wfm.py` and `agent/agent.sh` from `SPEC.md` and verify them with `sh test/conformance.sh`.
+1. **One-shot Task Runner build (designed to run headless)**: `kirocrew run TASK.md` instructs Crew's Task Runner to build `wfm/wfm.py` and `agent/agent.sh` from `SPEC.md` and verify them with `sh test/conformance.sh`.
 2. **Long-running conformance bot (`margo-conformance-bot`)**: a persistent bot whose charter (`BOT-CHARTER.md`) a human pastes into the Kiro Crew Bots UI. When asked or on a daily schedule, the bot runs `sh test/conformance.sh` in its own Git worktree and posts a one-paragraph status report.
 
 Kiro Crew 0.13.x does not provide a documented repository-file format for declaring bots or charters as code. The UI supports exporting and importing `.kirobot` files, whose schema is not documented, and `POST /v1/crew/bots` is marked Planned. `BOT-CHARTER.md` is therefore plain Markdown for manual entry in the Bots UI; verify on your Kiro version whether repo-based bot declaration has been added.
@@ -112,9 +114,9 @@ In Kiro Crew 0.12.0+, a bot assigned to a Git repository receives its own Git wo
 
 Credit and token usage: Kiro CLI 3.1.0+ exposes session credit usage via `/usage`, while end-of-run credit reporting in headless or `kirocrew run` output is not documented in the 2026-11-28 reference docs; verify on your Kiro version how to collect credit totals after a run.
 
-## Evolution step
+## Status
 
-A detour from the G1–G3 line: the plan moves into a bot that outlives the session. Reason: design, durable checking after the build. Observed: no passing run; on the test account Crew's own MCP servers were dropped and one unattended run printed "2/2 tasks passed" with "0/2 verified" while making no changes. See [EVOLUTION.md](../../EVOLUTION.md).
+Dropped; not one of the four steps in [EVOLUTION.md](../../EVOLUTION.md). Observed outside the recorded runs, so no tag: on the account used for these runs, an administrator-managed MCP registry dropped Crew's own MCP servers, and one unattended task run (one smoke task, one host, with a Kiro CLI newer than the versions Crew's tool tables were verified on) printed "2/2 tasks passed" with "0/2 verified" while the requested file was not created. A second, manual attempt by the author also failed. No G4 number exists. The configuration files stay here as the record of that attempt.
 
 ## What stays human
 

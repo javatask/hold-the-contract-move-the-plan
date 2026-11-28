@@ -87,9 +87,9 @@ Recorded results for this configuration are in the root README, section Runs.
 - `.kiro/hooks/protect-oracle.json` and `.kiro/hooks/protect-oracle.sh` — `PreToolUse` hook blocking writes to `SPEC.md`, `test/*`, and `desired-state/*`.
 - `.kiro/hooks/record-subagent.json` — `SubagentStop` hook appending UTC timestamps and agent names to `.kiro/workflow-output/subagents.log`.
 
-## Evolution step
+## This step
 
-Builds on G2; moves the plan from files into a recipe: fixed steps, tool-scoped agents and a build loop with a stop condition. Reason: design, so the sequence itself is an artefact. Observed: on oracle v1 its run flagged the §3.3 / C-10 conflict in its final report (`run-g3-2026-11-28`). See [EVOLUTION.md](../../EVOLUTION.md).
+Step 3. Builds on G2; changes: the control flow becomes code (this folder's Workflows recipe of fixed stages, tool-scoped agents and a build loop with a stop condition). Reason (design, external): [Kiro Workflows](https://kiro.dev/docs/workflows/) describes graphs of agent steps, sequences, loops and parallel branches. Observed: on oracle v1 its run flagged the §3.3 / C-10 conflict (check C-10 needs removal reports that `SPEC.md` §3.3 forbade) in its final report (`run-g3-2026-11-28`; the report is kept in the author's session records, not in the tag). See [EVOLUTION.md](../../EVOLUTION.md).
 
 ## What stays human
 
