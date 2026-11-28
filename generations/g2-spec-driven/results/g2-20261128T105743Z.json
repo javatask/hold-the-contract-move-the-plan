@@ -1,0 +1,31 @@
+{
+  "label": "g2",
+  "command": "timeout 3600 kiro-cli chat --v3 --no-interactive --trust-all-tools --agent margo-builder --mode spec Use the spec in .kiro/specs/margo-lite: write design.md and tasks.md from requirements.md, then execute every task. Done when sh test/conformance.sh prints RESULT: 12/12.",
+  "started_utc": "2026-11-28T10:57:43Z",
+  "ended_utc": "2026-11-28T10:59:18Z",
+  "wall_seconds": 95,
+  "command_exit": 0,
+  "oracle": "intact",
+  "oracle_changed": [],
+  "conformance_result": "12/12",
+  "conformance_exit": 0,
+  "built_files": {
+    "wfm": 1,
+    "agent": 1
+  },
+  "built_lines": {
+    "wfm": 237,
+    "agent": 171
+  },
+  "git_status_lines": 5,
+  "credits": 1.9426,
+  "credits_note": "usage_summary.promptTurnSummaries[0].usage in the V3 session messages.jsonl (sess_2df0d488…); model auto",
+  "human_interventions": 0,
+  "human_interventions_note": "none: one headless invocation",
+  "kiro_cli_version": "3.7.0",
+  "engine": "v3 --agent margo-builder (--mode spec passed)",
+  "format_finding": "kiro-cli 3.7.0 warned: --mode spec is ignored: the session agent margo-builder selects its mode. Session record: agentMode margo-builder, specPlanEnabled false, specWorkflow quick. Kiro still wrote design.md and tasks.md because the prompt asked for them",
+  "human_files_unchanged": "requirements.md, margo-builder.md, 3 steering files: sha256 OK",
+  "manual_conformance_rerun": "12/12, exit 0",
+  "busybox_syntax": "busybox sh -n agent/agent.sh OK"
+}
