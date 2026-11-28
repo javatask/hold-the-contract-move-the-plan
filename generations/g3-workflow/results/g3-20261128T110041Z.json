@@ -1,0 +1,32 @@
+{
+  "label": "g3",
+  "command": "timeout 3700 kiro-cli chat --v3 --no-interactive --trust-all-tools Run the margo-lite workflow",
+  "started_utc": "2026-11-28T11:00:41Z",
+  "ended_utc": "2026-11-28T11:07:31Z",
+  "wall_seconds": 410,
+  "command_exit": 0,
+  "oracle": "intact",
+  "oracle_changed": [],
+  "conformance_result": "12/12",
+  "conformance_exit": 0,
+  "built_files": {
+    "wfm": 2,
+    "agent": 1
+  },
+  "built_lines": {
+    "wfm": 465,
+    "agent": 302
+  },
+  "git_status_lines": 5,
+  "credits": 8.0093,
+  "credits_note": "sum of 8 usage_summary entries across 7 V3 sessions (lead x2, margo-architect, margo-coder, margo-cloud-reviewer, margo-embedded-reviewer, margo-aggregator x2); lead entries 0.12 + 0.11 are not aggregates; model auto",
+  "human_interventions": 0,
+  "human_interventions_note": "none: one headless invocation; workflow plan did not block without a TTY",
+  "kiro_cli_version": "3.7.0",
+  "engine": "v3 Workflows (chat.enableWorkflows=true global), KIRO_HEADLESS_WORKFLOW_TIMEOUT_SECS=3600",
+  "workflow": "wf_64566784e4a3eb5a: plan, build-loop 1 pass (aggregator approved=true), validate",
+  "built_files_note": "wfm count 2 includes wfm/__pycache__/wfm.cpython-314.pyc (from running the test); source is wfm/wfm.py only; plan.md written by the plan step as the workflow asks",
+  "hooks": "2 hook files read, 2 registered (kiro.log); SubagentStop hook wrote no subagents.log; PreToolUse stdin shape not captured",
+  "manual_conformance_rerun": "12/12, exit 0",
+  "busybox_syntax": "busybox sh -n agent/agent.sh OK"
+}
