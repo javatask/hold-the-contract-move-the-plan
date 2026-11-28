@@ -1,0 +1,32 @@
+{
+  "label": "g3",
+  "command": "env KIRO_HEADLESS_WORKFLOW_TIMEOUT_SECS=3600 timeout 3700 kiro-cli chat --v3 --no-interactive --trust-all-tools Run the margo-lite workflow",
+  "started_utc": "2026-11-28T12:00:35Z",
+  "ended_utc": "2026-11-28T12:07:18Z",
+  "wall_seconds": 403,
+  "command_exit": 0,
+  "oracle": "intact",
+  "oracle_changed": [],
+  "conformance_result": "12/12",
+  "conformance_exit": 0,
+  "built_files": {
+    "wfm": 1,
+    "agent": 1
+  },
+  "built_lines": {
+    "wfm": 270,
+    "agent": 232
+  },
+  "git_status_lines": 5,
+  "credits": 8.0230,
+  "credits_note": "sum of 8 usage_summary entries across 7 V3 sessions (lead: 2 entries; margo-architect, margo-coder, margo-cloud-reviewer, margo-embedded-reviewer: 1 each; margo-aggregator: 2 sessions); per-session elapsed times overlap and are not summed; model auto",
+  "human_interventions": 0,
+  "human_interventions_note": "none: one headless invocation from the v2 runner script",
+  "oracle_version": "v2 a0c528001629",
+  "kiro_cli_version": "3.7.0 (stable channel, 28 Nov 2026)",
+  "manual_conformance_rerun": "12/12, exit 0",
+  "busybox_syntax": "busybox sh -n agent/agent.sh OK",
+  "host_concurrency": "no kirocrew processes at start (runner journal crew_procs=0)",
+  "engine": "v3 Workflows (chat.enableWorkflows=true), KIRO_HEADLESS_WORKFLOW_TIMEOUT_SECS=3600",
+  "workflow": "build-loop approved=true on pass 1 (status.json); the lead reported it received no notification from the embedded reviewer or the validate step (observation, not checked further)"
+}
