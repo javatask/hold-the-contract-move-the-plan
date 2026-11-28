@@ -33,5 +33,6 @@
     "wfm": 365,
     "agent": 302
   },
-  "built_lines_source_note": "wc -l of the source files; built_lines.wfm 465 counted wfm/__pycache__/*.pyc (quant F1). measure.sh skips .pyc from oracle v2"
+  "built_lines_source_note": "wc -l of the source files; built_lines.wfm 465 counted wfm/__pycache__/*.pyc (quant F1). measure.sh skips .pyc from oracle v2",
+  "host_concurrency": "three Kiro Crew sessions in another workspace were active 11:00:39-11:00:51 UTC, overlapping the first ~10 s of this run (quant F4); their credits are excluded; effect on wall time unmeasured"
 }

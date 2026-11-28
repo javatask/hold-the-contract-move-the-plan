@@ -2,14 +2,14 @@
 
 ## What this generation is
 
-Generation 1 (G1) is the prompt-only workflow on the Kiro CLI V2 classic harness. The plan lives in a single prompt (`PROMPT.md`) paired with an always-included workspace rules file (`AGENTS.md`). This generation uses no specs, no workflows, no custom agents, and no hooks.
+Generation 1 (G1) is the prompt-only configuration on the Kiro CLI V2 classic harness. The plan lives in a single prompt (`PROMPT.md`) paired with an always-included workspace rules file (`AGENTS.md`). This generation uses no specs, no Workflows, no custom agents, and no hooks.
 
 Kiro reads `SPEC.md`, builds `wfm/wfm.py` and `agent/agent.sh`, and runs `sh test/conformance.sh` until all 12 checks pass.
 
 ## Target Kiro version range
 
 - Kiro CLI 2.x (V2 classic harness).
-- Kiro CLI 3.x (documented through 3.6.x) with `--v2` passed explicitly to select the V2 harness.
+- Kiro CLI 3.x (documented through 3.6.x) with `--v2` passed explicitly to select the V2 harness. The recorded runs used Kiro CLI 3.7.0 (see the root README).
 
 Passing `--v2` is required on Kiro CLI 3.x because `--trust-all-tools` causes headless runs without an explicit harness flag to take the interactive default (V3 on machines that can run it).
 
@@ -40,18 +40,18 @@ No model identifier is configured; Kiro CLI uses its active default model.
 
 ### Contract and test protection on V2
 
-Kiro CLI V2 has no `permissions` rules, so protection of `SPEC.md`, `test/**`, and `desired-state/**` is by instruction only (via `AGENTS.md` and `PROMPT.md`). After the run completes, `tools/measure.sh` checks the SHA of the test and contract files to verify they were not modified.
+Kiro CLI V2 has no `permissions` rules, so protection of `SPEC.md`, `test/**`, and `desired-state/**` is by instruction only (via `AGENTS.md` and `PROMPT.md`). After the run completes, `tools/measure.sh` compares the sha256 of the test and contract files to verify they were not modified.
 
 ## What is measured
 
 `tools/measure.sh` executes the command under the label `g1`, writes logs under `results/`, and records:
 
 - Wall-clock duration and process exit status.
-- Integrity of `SPEC.md`, `test/conformance.sh`, and `desired-state/` via post-run SHA checks.
+- Oracle integrity: `SPEC.md`, `test/conformance.sh`, and `desired-state/` keep their sha256 (compared before and after the run).
 - Files produced (`wfm/wfm.py` and `agent/agent.sh` only).
 - Conformance outcome from `sh test/conformance.sh` (done means `RESULT: 12/12` and exit code 0).
 
-Session credit output in non-interactive runs (such as `/usage` or structured run output) is not fully specified for automated capture in the primary CLI documentation; verify on your Kiro version if you record credit usage.
+The primary CLI documentation does not fully specify how to capture session credit output (such as `/usage` or structured run output) in non-interactive runs. For the recorded runs, credits were read from Kiro's local session record; recorded results for this configuration are in the root README, section Runs.
 
 ## Files in this generation
 

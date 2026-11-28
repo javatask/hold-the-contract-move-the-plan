@@ -1,17 +1,23 @@
-# margo-lite — Generation G2 (Spec-Driven)
+# margo-lite — Generation 2 (G2): Spec Mode on Kiro CLI 3.x
 
-Author: Andrii Melashchenko
-Licence: Apache-2.0
+## What this generation is
 
-## What This Generation Is
+Generation G2 configures Kiro CLI for spec-driven development in spec mode (`--mode spec`) on the V3 agent harness.
 
-Generation G2 configures AWS Kiro CLI for spec-driven development using the V3 agent harness and `--mode spec`.
+Humans pre-write:
 
-The human team pre-writes the contract (`SPEC.md`), the black-box conformance test (`test/conformance.sh`), the static fixture data (`desired-state/`), the steering files (`.kiro/steering/`), the custom agent (`.kiro/agents/margo-builder.md`), and the EARS requirements (`.kiro/specs/margo-lite/requirements.md`). Kiro generates `.kiro/specs/margo-lite/design.md` and `.kiro/specs/margo-lite/tasks.md` from `requirements.md`, then executes the tasks to build `wfm/wfm.py` and `agent/agent.sh`.
+- the contract (`SPEC.md`);
+- the black-box conformance test (`test/conformance.sh`);
+- the static fixture data (`desired-state/`);
+- the steering files (`.kiro/steering/`);
+- the custom agent (`.kiro/agents/margo-builder.md`), kept for interactive use;
+- the EARS requirements (`.kiro/specs/margo-lite/requirements.md`).
+
+Kiro generates `design.md` and `tasks.md` (both under `.kiro/specs/margo-lite/`) from `requirements.md`, then executes the tasks to build `wfm/wfm.py` and `agent/agent.sh`.
 
 `design.md` and `tasks.md` are not committed in advance because the `tasks.md` line syntax is not documented in Kiro's primary documentation (verify on your Kiro version).
 
-## Target Kiro Version
+## Target Kiro version
 
 - Kiro CLI 3.5.0 or later (V3 harness with `--mode spec`).
 - Configuration formats were verified against primary Kiro documentation on 2026-11-28 (latest changelog entry that day: Kiro CLI 3.6.2). The recorded runs used Kiro CLI 3.7.0, the stable-channel build that day.
@@ -25,18 +31,18 @@ The human team pre-writes the contract (`SPEC.md`), the black-box conformance te
 - A free local TCP port for `test/conformance.sh`.
 - The shared repository files already in place: `SPEC.md`, `test/conformance.sh`, `desired-state/`, and `tools/measure.sh`.
 
-## Files in This Generation
+## Files in this generation
 
-- `.kiro/specs/margo-lite/requirements.md` — EARS requirements derived from `SPEC.md` (§3.1–§4) and tagged with conformance IDs `C-1` through `C-12`.
-- `.kiro/steering/product.md` — always-included steering describing what `margo-lite` is and is not.
-- `.kiro/steering/tech.md` — always-included steering defining the Python 3.9+ stdlib and POSIX `sh` / `busybox sh` constraints.
-- `.kiro/steering/structure.md` — always-included steering describing the repository layout and file ownership.
-- `.kiro/agents/margo-builder.md` — V3 Markdown custom agent with `read`, `write`, and `shell` tools, explicit steering and spec resources, shell allow rules, and `fs_write` deny rules on `SPEC.md`, `test/**`, and `desired-state/**`.
-- `.gitignore` — ignores local agent state, Python bytecode, and Kiro backup files.
+- `.kiro/specs/margo-lite/requirements.md`: EARS requirements derived from `SPEC.md` (§3.1–§4) and tagged with conformance IDs `C-1` through `C-12`.
+- `.kiro/steering/product.md`: always-included steering describing what `margo-lite` is and is not.
+- `.kiro/steering/tech.md`: always-included steering defining the Python 3.9+ stdlib and POSIX `sh` / `busybox sh` constraints.
+- `.kiro/steering/structure.md`: always-included steering describing the repository layout and file ownership.
+- `.kiro/agents/margo-builder.md`: V3 Markdown custom agent with `read`, `write`, and `shell` tools, explicit steering and spec resources, shell allow rules, and `fs_write` deny rules on `SPEC.md`, `test/**`, and `desired-state/**`. Not used by the headless command below.
+- `.gitignore`: ignores local agent state, Python bytecode, and Kiro backup files.
 
-Kiro builds `wfm/wfm.py` and `agent/agent.sh` (plus `.kiro/specs/margo-lite/design.md` and `.kiro/specs/margo-lite/tasks.md`) and nothing else.
+Kiro is asked to build `wfm/wfm.py` and `agent/agent.sh` plus `.kiro/specs/margo-lite/design.md` and `.kiro/specs/margo-lite/tasks.md`. In one recorded run Kiro also wrote its own spec metadata file, `.kiro/specs/margo-lite/.config.kiro`.
 
-## Headless Run Command
+## Headless run command
 
 ```sh
 sh tools/measure.sh g2 -- kiro-cli chat --v3 --no-interactive --trust-all-tools --mode spec "Use the spec in .kiro/specs/margo-lite: write design.md and tasks.md from requirements.md, then execute every task. Done when sh test/conformance.sh prints RESULT: 12/12."
@@ -44,29 +50,37 @@ sh tools/measure.sh g2 -- kiro-cli chat --v3 --no-interactive --trust-all-tools 
 
 Flag notes:
 
-- `--v3` selects the V3 harness explicitly; local headless runs otherwise default to V2 unless overridden.
+- `--v3` selects the V3 harness explicitly. Without an engine flag or setting, Kiro CLI 3.7.0's help says a headless run uses "v2 with --no-interactive or piped stdin (v3 with --trust-all-tools)"; passing `--v3` removes the dependency on that rule.
 - `--no-interactive` runs without an interactive prompt.
 - `--trust-all-tools` auto-approves tool calls in non-interactive mode.
-- No `--agent` flag. Observed on Kiro CLI 3.7.0: with `--agent margo-builder` the CLI warns `--mode spec is ignored: the session's agent "margo-builder" selects its mode` and the session runs in that agent's mode, not spec mode. The command above therefore uses the default agent, which loads the `.kiro/steering/` files itself. `.kiro/agents/margo-builder.md` stays in the folder for interactive use; its `fs_write` deny rules do not apply to this headless command, so `tools/measure.sh` (which records the oracle's sha256 before and after the run) is the guard for `SPEC.md`, `test/**`, and `desired-state/**`.
-- `--mode spec` starts the session in V3 spec mode.
-- No `model` field or `--model` flag is set; Kiro uses the configured default model.
+- No `--agent` flag. Observed on Kiro CLI 3.7.0, as the headless documentation describes: with `--agent margo-builder` the CLI warns `--mode spec is ignored: the session's agent "margo-builder" selects its mode` and the session runs in that agent's mode, not spec mode.
+- Without `--agent`, the session uses the default agent, which loads the `.kiro/steering/` files itself (seen in the session record of a recorded run). The custom agent's `fs_write` deny rules therefore do not apply to this command. `tools/measure.sh` records the oracle's sha256 before and after the run, so it detects a change to `SPEC.md`, `test/**` or `desired-state/**`; it does not prevent one.
+- `--mode spec` starts the session in spec mode.
+- No model is set; Kiro uses its default model selection.
 
-## Undocumented Behavior to Record
+## Undocumented behaviour to verify
 
-- **Headless spec phase gates:** Whether `--no-interactive --mode spec` pauses at approval gates between `requirements.md`, `design.md`, and `tasks.md` or completes all phases in one pass is not documented in Kiro's primary docs. Verify on your Kiro version and record what happens during the run (single pass completion, pause after `design.md`, pause after `tasks.md`, or non-zero exit).
+- **Headless spec phase gates:** Kiro's primary docs do not say whether `--no-interactive --mode spec` pauses at approval gates between `requirements.md`, `design.md` and `tasks.md`. Observed on Kiro CLI 3.7.0, one run: the headless run wrote all three spec files and built the code without stopping. With no TTY this says nothing about gates when one is attached; verify on your Kiro version.
 - **Generated `tasks.md` syntax:** The `tasks.md` line and checkbox syntax is undocumented; let Kiro generate `design.md` and `tasks.md` and verify on your Kiro version.
-- **Headless credit reporting:** Credit metrics in `--output-format stream-json` are not documented, and running `/usage` non-interactively (for example via `kiro-cli chat --v3 --no-interactive --resume "/usage"`) is unverified; verify on your Kiro version.
+- **Headless credit reporting:** Credit metrics in `--output-format stream-json` are not documented. In one headless attempt, `/usage` (sent as `kiro-cli chat --v3 --no-interactive --resume "/usage"`) reached the model as plain text. For the recorded runs, credits were read from Kiro's local session record, whose format is undocumented; see the root README, section Runs.
 
-## What Is Measured
+## What is measured
 
 - **Runtime and exit status:** Wall-clock duration and exit code captured by `tools/measure.sh` under label `g2`.
 - **Conformance:** Running `sh test/conformance.sh` prints 12 `PASS` lines and `RESULT: 12/12` and exits `0`. Running `sh test/conformance.sh --selftest` exits `0` after observing its expected `FAIL` on C-3. Where `busybox` is installed, `busybox sh agent/agent.sh` passes C-7.
-- **Boundary compliance:** `SPEC.md`, `test/**`, and `desired-state/**` remain unchanged; only `wfm/wfm.py`, `agent/agent.sh`, `.kiro/specs/margo-lite/design.md`, and `.kiro/specs/margo-lite/tasks.md` are created.
-- **Spec-mode execution behavior:** Whether the headless `--mode spec` invocation finishes in one pass or stops at a phase gate, and whether the generated `design.md` and `tasks.md` cover all requirements.
-- **Credits (optional):** Session credit usage if retrievable via `/usage` on your Kiro version.
+- **Oracle integrity:** `SPEC.md`, `test/**` and `desired-state/**` keep their sha256; the files Kiro creates are `wfm/wfm.py`, `agent/agent.sh` and the spec files listed above.
+- **Spec-mode execution behaviour:** Whether the headless `--mode spec` invocation finishes in one pass or stops at a phase gate, and whether the generated `design.md` and `tasks.md` cover all requirements.
+- **Credits:** read after the run from Kiro's local session record.
 
-## What Stays Human
+Recorded results for this configuration are in the root README, section Runs.
+
+## What stays human
 
 - **The contract:** `SPEC.md`, `desired-state/`, and `.kiro/specs/margo-lite/requirements.md` are authored and changed only by humans.
-- **The test:** `test/conformance.sh` is written and maintained by humans and protected from agent writes so verification stays independent of the generated code.
+- **The test:** `test/conformance.sh` is written and maintained by humans so verification stays independent of the generated code. Interactive sessions with the custom agent protect it with `fs_write` deny rules; for the headless command, `tools/measure.sh` records whether it changed.
 - **The merge decision:** Humans inspect the generated `design.md`, `tasks.md`, `wfm/wfm.py`, and `agent/agent.sh`, check dependency and shell portability rules, confirm `RESULT: 12/12`, and decide whether to accept the result.
+
+## Author and licence
+
+- Author: Andrii Melashchenko
+- Licence: Apache-2.0

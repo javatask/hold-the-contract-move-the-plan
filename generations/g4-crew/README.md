@@ -5,7 +5,9 @@ Licence: Apache-2.0
 
 ## What this generation is
 
-This directory configures Generation G4 ("crew") of the `margo-lite` teaching benchmark using Kiro Crew. Kiro Crew runs a local Gateway (`http://localhost:5476`) that drives `kiro-cli` over the Agent Client Protocol (`acp`).
+This directory configures Generation G4 ("crew") of the `margo-lite` teaching toy using Kiro Crew.
+
+No G4 run is recorded yet; the root README, section Runs, says why. Kiro Crew runs a local Gateway (`http://localhost:5476`) that drives `kiro-cli` over the Agent Client Protocol (`acp`).
 
 This generation covers two operating modes against the same contract (`SPEC.md`) and black-box test (`test/conformance.sh`):
 
@@ -114,8 +116,8 @@ Credit and token usage: Kiro CLI 3.1.0+ exposes session credit usage via `/usage
 
 Across all generations in this repository, three responsibilities remain human-owned and outside Kiro's authority:
 
-1. **The contract**: `SPEC.md` and `desired-state/**` are authored and revised by humans. If Kiro or `margo-conformance-bot` identifies an ambiguity or requirement gap, it may propose a change to `SPEC.md` for human review, never edit `SPEC.md` directly or store requirement overrides in bot Notes.
-2. **The test**: `test/conformance.sh` is written and maintained by humans as the shared black-box check across all generations. Kiro must not edit it to make a build pass.
+1. **The contract**: `SPEC.md` and `desired-state/**` are authored and revised by humans. If Kiro or `margo-conformance-bot` identifies an ambiguity or requirement gap, it may propose a change to `SPEC.md` for human review but must never edit `SPEC.md` directly or store requirement overrides in bot Notes.
+2. **The test**: `test/conformance.sh` is written and maintained by humans as the shared black-box conformance test across all generations. Kiro must not edit it to make a build pass.
 3. **The merge decision**: A human inspects the diff (including any work on a bot's `crew/` branch), verifies `sh test/conformance.sh` passes (`RESULT: 12/12`), and decides whether to merge.
 
 ## Files in this workspace

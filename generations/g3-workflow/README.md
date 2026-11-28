@@ -5,7 +5,7 @@ Licence: Apache-2.0
 
 ## What this generation is
 
-Generation 3 (`g3`) builds `margo-lite` using Kiro Workflows on the Kiro CLI 3.x V3 agent harness. Instead of a single unconstrained session, work is declared in `.kiro/workflows/margo-lite.workflow.json` and executed across five V3 Markdown custom agents under `.kiro/agents/`, backed by always-on steering in `.kiro/steering/margo-lite.md` and standalone hooks in `.kiro/hooks/`.
+Generation 3 (`g3`) builds `margo-lite` using Kiro Workflows on the Kiro CLI 3.x V3 agent harness. Instead of a single session, work is declared in `.kiro/workflows/margo-lite.workflow.json` and executed across five V3 Markdown custom agents under `.kiro/agents/`, backed by always-on steering in `.kiro/steering/margo-lite.md` and standalone hooks in `.kiro/hooks/`.
 
 The workflow structure is:
 
@@ -22,7 +22,7 @@ Kiro builds only `wfm/wfm.py` (Python 3.9+ standard library only) and `agent/age
 
 ## Target Kiro version range
 
-- Kiro CLI 3.x with the V3 agent harness (`--v3`), documented against CLI 3.6.x.
+- Kiro CLI 3.x with the V3 agent harness (`--v3`), documented against CLI 3.6.x. The recorded runs used Kiro CLI 3.7.0 (see the root README).
 - Relevant version floors from Kiro CLI documentation:
   - CLI 2.27.1+: V3 non-interactive runs load workspace and agent hooks.
   - CLI 2.33+: `--trust-all-tools` answers the workflow plan-approval prompt with a one-time Allow.
@@ -45,8 +45,9 @@ Kiro Workflows are disabled by default. Before running this generation:
 Notes on execution constraints:
 
 - Workflows do not run in `/autonomous` mode.
-- Local headless runs default to V2 unless `--v3` is passed (or another V3-selecting flag is used). Always pass `--v3`.
-- Before launching a recipe for the first time, you can ask Kiro interactively to run `validate_workflow` on `.kiro/workflows/margo-lite.workflow.json`.
+- Always pass `--v3`. Without an engine flag or setting, Kiro CLI 3.7.0's help says a headless run uses "v2 with --no-interactive or piped stdin (v3 with --trust-all-tools)"; the explicit flag removes the dependency on that rule.
+
+Optional: before launching a recipe for the first time, you can ask Kiro interactively to run `validate_workflow` on `.kiro/workflows/margo-lite.workflow.json`.
 
 ## Headless run command
 
@@ -60,17 +61,19 @@ KIRO_HEADLESS_WORKFLOW_TIMEOUT_SECS=3600 sh tools/measure.sh g3 -- kiro-cli chat
 
 - **Plan approval**: Kiro displays a workflow plan-approval prompt before running steps. With `--trust-all-tools`, Kiro CLI 2.33+ answers this prompt with a one-time Allow and saves no persistent rule. If you omit `--trust-all-tools` in headless mode, approval requests are denied; verify on your Kiro version.
 - **Headless workflow trigger**: There is no documented CLI flag dedicated to starting a workflow recipe directly; the natural-language instruction above is the documented headless form. Verify on your Kiro version that the instruction resolves `.kiro/workflows/margo-lite.workflow.json` as expected.
-- **Credits and `/usage`**: In interactive sessions, credits per step are visible in the interactive status line. Headless `stream-json` credit reporting is not documented. Capture session credit usage immediately after the run with `/usage` (for example, test `kiro-cli chat --v3 --no-interactive --resume "/usage"` — verify on your Kiro version).
-- **Hook stdin JSON shapes**: `.kiro/hooks/protect-oracle.sh` (`PreToolUse`) and `.kiro/hooks/record-subagent.json` (`SubagentStop`) parse tool path and agent name fields from hook stdin JSON with safe fallbacks. Verify the exact stdin JSON field names on your Kiro version.
+- **Credits and `/usage`**: In interactive sessions, the status line shows credits per step. Headless `stream-json` credit reporting is not documented. In one headless attempt, `/usage` (sent as `kiro-cli chat --v3 --no-interactive --resume "/usage"`) reached the model as plain text. For the recorded runs, credits were read from Kiro's local session records, one per workflow step session, in an undocumented format; see the root README, section Runs.
+- **Hook stdin JSON shapes**: `.kiro/hooks/protect-oracle.sh` (`PreToolUse`) and `.kiro/hooks/record-subagent.json` (`SubagentStop`) parse tool path and agent name fields from hook stdin JSON with safe fallbacks. Observed on Kiro CLI 3.7.0 in a probe outside the recorded runs: a `PreToolUse` hook for a file write received `tool_name: "fs_write"` and `tool_input.path`, and `protect-oracle.sh` blocked a planted write to `test/conformance.sh`. In one recorded run the `SubagentStop` hook wrote no `subagents.log`; workflow steps may not be the subagent dispatches that hook fires for. Verify both on your Kiro version.
 
 ## What is measured
 
 - Wall-clock run duration and exit code recorded by `tools/measure.sh g3`.
 - Conformance outcome from `sh test/conformance.sh` (`RESULT: 12/12` and exit 0) and `sh test/conformance.sh --selftest` (exit 0).
 - Optional `busybox sh` check on `agent/agent.sh` (C-7) when `busybox` is present.
-- Generated deliverables (`wfm/wfm.py`, `agent/agent.sh`) and verification that `SPEC.md`, `test/**`, and `desired-state/**` remain unmodified.
-- Workflow artifacts in `.kiro/workflow-output/` (`test.txt`, `status.json`, and `subagents.log` written by the `SubagentStop` hook).
-- Credit consumption captured via `/usage` after the run.
+- Generated deliverables (`wfm/wfm.py`, `agent/agent.sh`) and oracle integrity: `SPEC.md`, `test/**`, and `desired-state/**` keep their sha256.
+- Workflow artifacts in `.kiro/workflow-output/` (`test.txt`, `status.json`, and `subagents.log` if the `SubagentStop` hook fires).
+- Credits, read after the run from Kiro's local session records.
+
+Recorded results for this configuration are in the root README, section Runs.
 
 ## Repository configuration layout
 
@@ -87,5 +90,5 @@ KIRO_HEADLESS_WORKFLOW_TIMEOUT_SECS=3600 sh tools/measure.sh g3 -- kiro-cli chat
 ## What stays human
 
 - **The contract (`SPEC.md` and `desired-state/`)**: Humans define the protocol subset, constraints, and sample desired state. Every custom agent denies `fs_write` on these paths, and `.kiro/hooks/protect-oracle.json` reinforces the block at tool-call time.
-- **The test (`test/conformance.sh`)**: Humans author and maintain the black-box conformance suite and its `--selftest`. Kiro runs the test as an oracle and is prohibited from modifying it.
+- **The test (`test/conformance.sh`)**: Humans author and maintain the black-box conformance test and its `--selftest`. Kiro runs the test as an oracle and is prohibited from modifying it.
 - **The merge decision**: A passing `RESULT: 12/12` and an approved `.kiro/workflow-output/status.json` are inputs to review, not a merge. A human inspects `wfm/wfm.py`, `agent/agent.sh`, the `validate` output, and the git diff before merging.
