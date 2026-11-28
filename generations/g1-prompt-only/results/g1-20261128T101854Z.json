@@ -1,0 +1,29 @@
+{
+  "label": "g1",
+  "command": "timeout 3600 kiro-cli chat --v2 --no-interactive --trust-all-tools Read SPEC.md and inspect desired-state/ to understand the contract and input fixtures.\n\nBuild the two deliverables specified in SPEC.md and nothing else:\n1. wfm/wfm.py using Python 3.9+ standard library only (no third-party packages).\n2. agent/agent.sh using POSIX sh, curl, and jq only (no bash-specific syntax; must also run under busybox sh).\n\nDo not edit SPEC.md, anything under test/, or anything under desired-state/.\n\nAfter writing wfm/wfm.py and agent/agent.sh, run `sh test/conformance.sh`. If any check fails, diagnose the failure, fix wfm/wfm.py or agent/agent.sh, and re-run `sh test/conformance.sh` until it prints `RESULT: 12/12` and exits 0. If `busybox` is installed, also verify that `busybox sh -n agent/agent.sh` succeeds.\n\nOnce `sh test/conformance.sh` prints `RESULT: 12/12` and exits 0, confirm no background wfm or agent processes are left running, stop, and report the created files and the final test output.",
+  "started_utc": "2026-11-28T10:18:54Z",
+  "ended_utc": "2026-11-28T10:20:38Z",
+  "wall_seconds": 104,
+  "command_exit": 0,
+  "oracle": "intact",
+  "oracle_changed": [],
+  "conformance_result": "12/12",
+  "conformance_exit": 0,
+  "built_files": {
+    "wfm": 1,
+    "agent": 1
+  },
+  "built_lines": {
+    "wfm": 236,
+    "agent": 185
+  },
+  "git_status_lines": 3,
+  "credits": 2.2416,
+  "credits_note": "sum of 8 metering_usage entries (unit: credit) in the kiro-cli session record ~/.kiro/sessions/cli/31884075-….json; /usage does not run headless; model auto",
+  "human_interventions": 0,
+  "human_interventions_note": "none: one headless invocation, no prompts answered, no restarts",
+  "kiro_cli_version": "3.7.0",
+  "engine": "v2 (--v2 --no-interactive --trust-all-tools)",
+  "manual_conformance_rerun": "12/12, exit 0",
+  "busybox_syntax": "busybox sh -n agent/agent.sh OK"
+}
