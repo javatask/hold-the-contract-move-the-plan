@@ -17,7 +17,7 @@ fi
 
 snapshot_files() {
   for p in "$@"; do
-    if [ -f "$p" ]; then printf '%s\n' "$p"; elif [ -d "$p" ]; then find "$p" -type f; fi
+    if [ -f "$p" ]; then printf '%s\n' "$p"; elif [ -d "$p" ]; then find "$p" -type f ! -path '*/__pycache__/*' ! -name '*.pyc'; fi
   done | LC_ALL=C sort | while IFS= read -r f; do
     printf '%s\t%s\n' "$(hash_file "$f")" "$f"
   done

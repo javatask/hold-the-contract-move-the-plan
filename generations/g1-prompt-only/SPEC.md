@@ -71,10 +71,17 @@ Request body (required fields only, as rc.3):
 - Overall `status.state` must be the most severe component state, precedence
   `failed > removing > installing > pending > removed > installed`.
 - `components` must hold exactly one entry per component in that deployment's YAML.
+- Removal reports for a dropped deployment: when the path `deploymentId` is not in the current
+  manifest, `wfm` still accepts the report if the body `deploymentId` equals the path and
+  `status.state` is `removing` or `removed`. An agent sends these after the manifest drops a
+  deployment it held (C-10). `wfm` no longer holds that deployment's YAML, so `components` must be
+  a non-empty list of distinct names instead of the YAML's set; the precedence and `failed` error
+  rules above still apply.
 - Responses: **201** on the first accepted report for that deployment, **200** on later ones;
   **400** for a body that is not JSON or misses a required field; **404** for an unknown
-  `deploymentId` (path) or a body `deploymentId` that differs from the path; **422** for a semantic
-  error (bad state value, wrong precedence, wrong component set, missing error on `failed`).
+  `deploymentId` (path), except a removal report as above, or a body `deploymentId` that differs
+  from the path; **422** for a semantic error (bad state value, wrong precedence, wrong component
+  set, missing error on `failed`).
 
 ### 3.4 `GET /status` (not Margo; demo observability only)
 

@@ -19,7 +19,7 @@
   },
   "git_status_lines": 5,
   "credits": 8.4306,
-  "credits_note": "one usage_summary (1 prompt turn, elapsed 284.7 s of 288 s wall) in V3 session sess_7e0070f7…; 3 spec sub-executions carry no metering of their own, read as billed inside the parent turn; model auto",
+  "credits_note": "the session record shows 8.4306 credits for the run: one usage_summary (1 prompt turn, elapsed 284.7 s of 288 s wall) in V3 session sess_7e0070f7…; the spec sub-steps carry no separate figure; model auto",
   "human_interventions": 0,
   "human_interventions_note": "none: one headless invocation; no pause at requirements/design/tasks gates",
   "run": 2,

@@ -14,7 +14,7 @@ The human team pre-writes the contract (`SPEC.md`), the black-box conformance te
 ## Target Kiro Version
 
 - Kiro CLI 3.5.0 or later (V3 harness with `--mode spec`).
-- Configuration formats were verified against primary Kiro documentation on 2026-11-28 (current release at that date: Kiro CLI 3.6.2).
+- Configuration formats were verified against primary Kiro documentation on 2026-11-28 (latest changelog entry that day: Kiro CLI 3.6.2). The recorded runs used Kiro CLI 3.7.0, the stable-channel build that day.
 
 ## Prerequisites
 
@@ -39,15 +39,15 @@ Kiro builds `wfm/wfm.py` and `agent/agent.sh` (plus `.kiro/specs/margo-lite/desi
 ## Headless Run Command
 
 ```sh
-sh tools/measure.sh g2 -- kiro-cli chat --v3 --no-interactive --trust-all-tools --agent margo-builder --mode spec "Use the spec in .kiro/specs/margo-lite: write design.md and tasks.md from requirements.md, then execute every task. Done when sh test/conformance.sh prints RESULT: 12/12."
+sh tools/measure.sh g2 -- kiro-cli chat --v3 --no-interactive --trust-all-tools --mode spec "Use the spec in .kiro/specs/margo-lite: write design.md and tasks.md from requirements.md, then execute every task. Done when sh test/conformance.sh prints RESULT: 12/12."
 ```
 
 Flag notes:
 
 - `--v3` selects the V3 harness explicitly; local headless runs otherwise default to V2 unless overridden.
 - `--no-interactive` runs without an interactive prompt.
-- `--trust-all-tools` auto-approves tool calls in non-interactive mode. The agent's `deny` rules for `fs_write` on `SPEC.md`, `test/**`, and `desired-state/**` still take precedence under Kiro's deny-overrides evaluation.
-- `--agent margo-builder` selects `.kiro/agents/margo-builder.md`. Custom agents do not load steering files automatically, so `margo-builder.md` lists `file://.kiro/steering/**/*.md` and `file://SPEC.md` in `resources`.
+- `--trust-all-tools` auto-approves tool calls in non-interactive mode.
+- No `--agent` flag. Observed on Kiro CLI 3.7.0: with `--agent margo-builder` the CLI warns `--mode spec is ignored: the session's agent "margo-builder" selects its mode` and the session runs in that agent's mode, not spec mode. The command above therefore uses the default agent, which loads the `.kiro/steering/` files itself. `.kiro/agents/margo-builder.md` stays in the folder for interactive use; its `fs_write` deny rules do not apply to this headless command, so `tools/measure.sh` (which records the oracle's sha256 before and after the run) is the guard for `SPEC.md`, `test/**`, and `desired-state/**`.
 - `--mode spec` starts the session in V3 spec mode.
 - No `model` field or `--model` flag is set; Kiro uses the configured default model.
 

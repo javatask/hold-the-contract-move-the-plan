@@ -28,5 +28,10 @@
   "built_files_note": "wfm count 2 includes wfm/__pycache__/wfm.cpython-314.pyc (from running the test); source is wfm/wfm.py only; plan.md written by the plan step as the workflow asks",
   "hooks": "2 hook files read, 2 registered (kiro.log); SubagentStop hook wrote no subagents.log; PreToolUse stdin shape not captured",
   "manual_conformance_rerun": "12/12, exit 0",
-  "busybox_syntax": "busybox sh -n agent/agent.sh OK"
+  "busybox_syntax": "busybox sh -n agent/agent.sh OK",
+  "built_lines_source": {
+    "wfm": 365,
+    "agent": 302
+  },
+  "built_lines_source_note": "wc -l of the source files; built_lines.wfm 465 counted wfm/__pycache__/*.pyc (quant F1). measure.sh skips .pyc from oracle v2"
 }
