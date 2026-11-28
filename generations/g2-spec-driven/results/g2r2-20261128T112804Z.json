@@ -1,0 +1,34 @@
+{
+  "label": "g2r2",
+  "command": "timeout 3600 kiro-cli chat --v3 --no-interactive --trust-all-tools --mode spec Use the spec in .kiro/specs/margo-lite: write design.md and tasks.md from requirements.md, then execute every task. Done when sh test/conformance.sh prints RESULT: 12/12.",
+  "started_utc": "2026-11-28T11:28:04Z",
+  "ended_utc": "2026-11-28T11:32:52Z",
+  "wall_seconds": 288,
+  "command_exit": 0,
+  "oracle": "intact",
+  "oracle_changed": [],
+  "conformance_result": "12/12",
+  "conformance_exit": 0,
+  "built_files": {
+    "wfm": 1,
+    "agent": 1
+  },
+  "built_lines": {
+    "wfm": 396,
+    "agent": 294
+  },
+  "git_status_lines": 5,
+  "credits": 8.4306,
+  "credits_note": "one usage_summary (1 prompt turn, elapsed 284.7 s of 288 s wall) in V3 session sess_7e0070f7…; 3 spec sub-executions carry no metering of their own, read as billed inside the parent turn; model auto",
+  "human_interventions": 0,
+  "human_interventions_note": "none: one headless invocation; no pause at requirements/design/tasks gates",
+  "run": 2,
+  "rerun_of": "g2-20261128T105743Z",
+  "rerun_reason": "run 1 passed --agent margo-builder, so kiro-cli 3.7.0 ignored --mode spec; run 2 drops --agent so spec mode applies (Andrii approved 2026-11-28). Without the custom agent its fs_write deny rules are absent; measure.sh oracle snapshot still guards SPEC.md, test/, desired-state/",
+  "kiro_cli_version": "3.7.0",
+  "engine": "v3 --mode spec, default agent (session agentMode spec, specWorkflow quick)",
+  "unknown_1": "headless --mode spec ran requirements -> design -> tasks -> build in one pass, no approval-gate pause",
+  "human_files_unchanged": "requirements.md, margo-builder.md, 3 steering files: sha256 OK",
+  "manual_conformance_rerun": "12/12, exit 0",
+  "busybox_syntax": "busybox sh -n agent/agent.sh OK"
+}
