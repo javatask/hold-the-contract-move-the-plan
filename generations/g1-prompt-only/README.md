@@ -60,6 +60,10 @@ The primary CLI documentation does not fully specify how to capture session cred
 - `PROMPT.md`: the single instruction passed to `kiro-cli chat`.
 - `.gitignore`: ignores `.agent-state/`, `results/*.log`, and `__pycache__/`.
 
+## Evolution step
+
+G1 is the first step and builds on nothing; G0 (`reference/`) is the reference build, not a step. The plan lives in one prompt plus `AGENTS.md`. Reason: design, the smallest place a plan can live. On oracle v1 its run did not flag the §3.3 / C-10 conflict that three other runs flagged (`run-g1-2026-11-28`). See [EVOLUTION.md](../../EVOLUTION.md).
+
 ## What stays human
 
 - **The contract**: `SPEC.md` and the static fixtures in `desired-state/` are authored and owned by humans.

@@ -112,6 +112,10 @@ In Kiro Crew 0.12.0+, a bot assigned to a Git repository receives its own Git wo
 
 Credit and token usage: Kiro CLI 3.1.0+ exposes session credit usage via `/usage`, while end-of-run credit reporting in headless or `kirocrew run` output is not documented in the 2026-11-28 reference docs; verify on your Kiro version how to collect credit totals after a run.
 
+## Evolution step
+
+A detour from the G1–G3 line: the plan moves into a bot that outlives the session. Reason: design, durable checking after the build. Observed: no passing run; on the test account Crew's own MCP servers were dropped and one unattended run printed "2/2 tasks passed" with "0/2 verified" while making no changes. See [EVOLUTION.md](../../EVOLUTION.md).
+
 ## What stays human
 
 Across all generations in this repository, three responsibilities remain human-owned and outside Kiro's authority:

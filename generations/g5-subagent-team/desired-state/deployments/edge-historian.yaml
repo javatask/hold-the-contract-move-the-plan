@@ -1,0 +1,9 @@
+apiVersion: application.margo.org/v1alpha1
+kind: ApplicationDeployment
+metadata:
+  name: edge-historian
+spec:
+  deploymentProfile:
+    type: compose
+  components:
+    - name: historian

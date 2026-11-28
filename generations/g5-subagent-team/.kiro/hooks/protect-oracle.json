@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Protect oracle and inputs",
+      "description": "Block write tool calls targeting SPEC.md, test/, or desired-state/.",
+      "trigger": "PreToolUse",
+      "matcher": "write",
+      "action": {
+        "type": "command",
+        "command": "sh .kiro/hooks/protect-oracle.sh"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+.agent-state/
+results/*.log
+__pycache__/
+*.py[cod]
+.DS_Store

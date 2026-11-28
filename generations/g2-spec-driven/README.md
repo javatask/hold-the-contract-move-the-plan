@@ -76,6 +76,10 @@ Flag notes:
 
 Recorded results for this configuration are in the root README, section Runs.
 
+## Evolution step
+
+Builds on G1; moves the plan from a prompt into human EARS requirements plus a design and task list Kiro writes before code. Reason: design, so a reviewer can read the plan before the build. Observed: with `--agent` set, Kiro CLI ignored spec mode (`run-g2-2026-11-28`); both G2 runs on oracle v1 flagged the §3.3 / C-10 conflict in their final reports (`run-g2-2026-11-28`, `run-g2-2026-11-28-r2`). See [EVOLUTION.md](../../EVOLUTION.md).
+
 ## What stays human
 
 - **The contract:** `SPEC.md`, `desired-state/`, and `.kiro/specs/margo-lite/requirements.md` are authored and changed only by humans.

@@ -1,0 +1,10 @@
+apiVersion: application.margo.org/v1alpha1
+kind: ApplicationDeployment
+metadata:
+  name: line-monitor
+spec:
+  deploymentProfile:
+    type: compose
+  components:
+    - name: monitor-api
+    - name: monitor-ui
