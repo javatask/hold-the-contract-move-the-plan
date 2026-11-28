@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Record subagent stop",
+      "description": "Append a UTC timestamp and agent name to .kiro/workflow-output/subagents.log on SubagentStop. Verify stdin JSON field names on your Kiro CLI version.",
+      "trigger": "SubagentStop",
+      "matcher": ".*",
+      "action": {
+        "type": "command",
+        "command": "sh -c 'mkdir -p .kiro/workflow-output; name=unknown; if command -v jq >/dev/null 2>&1; then parsed=$(jq -r \".agent_name // .agent // .subagent_name // .name // empty\" 2>/dev/null); [ -n \"$parsed\" ] && name=\"$parsed\"; fi; printf \"%s %s\\n\" \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" \"$name\" >> .kiro/workflow-output/subagents.log; exit 0'"
+      }
+    }
+  ]
+}

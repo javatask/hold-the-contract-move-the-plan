@@ -1,0 +1,6 @@
+.agent-state/
+.kiro/workflow-output/
+.kiro/agents/*.json.bak
+__pycache__/
+*.py[cod]
+.DS_Store

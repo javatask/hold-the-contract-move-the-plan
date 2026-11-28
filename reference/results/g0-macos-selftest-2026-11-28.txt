@@ -1,0 +1,3 @@
+# selftest on Darwin
+FAIL C-3 expected 304 with empty body, got 200 (589 bytes)
+exit=0

@@ -1,0 +1,15 @@
+# host: Linux 6.19.10-300.fc44.aarch64 aarch64 Fedora Linux 44 (Cloud Edition); in a Lima virtual machine; sh=/bin/sh; date 2026-11-28T09:29:49Z
+PASS C-1
+PASS C-2
+PASS C-3
+PASS C-4
+PASS C-5
+PASS C-6
+PASS C-7
+PASS C-8
+PASS C-9
+PASS C-10
+PASS C-11
+PASS C-12
+RESULT: 12/12
+exit=0

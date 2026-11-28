@@ -1,0 +1,9 @@
+.agent-state/
+__pycache__/
+*.py[cod]
+*.pyo
+*.bak
+*.log
+*.tmp
+.DS_Store
+.kirocrew/

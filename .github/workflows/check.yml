@@ -1,0 +1,88 @@
+name: Check
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  oracle-identical:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify oracle files match
+        run: |
+          fail=0
+          cmp_hash() {
+            if [ ! -f "$1" ] || [ ! -f "$2" ] || [ "$(sha256sum "$1" | cut -d' ' -f1)" != "$(sha256sum "$2" | cut -d' ' -f1)" ]; then
+              echo "Differs: $2 (expected $1)" >&2
+              fail=1
+            fi
+          }
+          cmp_hash contract/SPEC.md reference/SPEC.md
+          for g in generations/*; do
+            [ -d "$g" ] || continue
+            cmp_hash contract/SPEC.md "$g/SPEC.md"
+            cmp_hash reference/test/conformance.sh "$g/test/conformance.sh"
+            cmp_hash reference/tools/measure.sh "$g/tools/measure.sh"
+            while IFS= read -r rel; do
+              cmp_hash "reference/$rel" "$g/$rel"
+            done < <({ (cd reference && find desired-state -type f); [ -d "$g/desired-state" ] && (cd "$g" && find desired-state -type f); } | sort -u)
+          done
+          exit "$fail"
+
+  structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install jq and ruby
+        run: sudo apt-get update && sudo apt-get install -y jq ruby
+      - name: Run structural checks
+        run: sh tools/check.sh
+
+  reference-conformance:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run conformance and selftest
+        working-directory: reference
+        run: |
+          sh test/conformance.sh
+          sh test/conformance.sh --selftest
+
+  busybox:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install busybox and jq
+        run: sudo apt-get update && sudo apt-get install -y busybox jq
+      - name: Run reference conformance with busybox sh
+        working-directory: reference
+        run: |
+          tmp="$(mktemp)"
+          trap 'rm -f "$tmp"' EXIT
+          sed 's| sh agent/agent\.sh| busybox sh agent/agent.sh|g' test/conformance.sh > "$tmp"
+          if [ "$(grep -c -F ' busybox sh agent/agent.sh' "$tmp")" -lt 1 ]; then
+            echo "Expected at least one busybox sh replacement" >&2
+            exit 1
+          fi
+          sh "$tmp"
+
+  generations-conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run conformance for built generations
+        run: |
+          for g in generations/*; do
+            [ -d "$g" ] || continue
+            if [ -f "$g/wfm/wfm.py" ] && [ -f "$g/agent/agent.sh" ]; then
+              (cd "$g" && sh test/conformance.sh)
+            else
+              echo "::notice::Skipping $g (missing wfm/wfm.py or agent/agent.sh)"
+            fi
+          done

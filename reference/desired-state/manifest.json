@@ -1,0 +1,5 @@
+{"manifestVersion": 1,
+ "deployments": [
+  {"deploymentId": "a3e2f5dc-912e-494f-8395-52cf3769bc06", "file": "line-monitor.yaml"},
+  {"deploymentId": "5b1c7e2a-3f4d-4c8e-9a61-0d2b8f7e4c13", "file": "edge-historian.yaml"}
+ ]}

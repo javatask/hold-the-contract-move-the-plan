@@ -1,0 +1,72 @@
+# margo-lite — Generation 1 (G1): Prompt-Only on Kiro CLI V2
+
+## What this generation is
+
+Generation 1 (G1) is the prompt-only workflow on the Kiro CLI V2 classic harness. The plan lives in a single prompt (`PROMPT.md`) paired with an always-included workspace rules file (`AGENTS.md`). This generation uses no specs, no workflows, no custom agents, and no hooks.
+
+Kiro reads `SPEC.md`, builds `wfm/wfm.py` and `agent/agent.sh`, and runs `sh test/conformance.sh` until all 12 checks pass.
+
+## Target Kiro version range
+
+- Kiro CLI 2.x (V2 classic harness).
+- Kiro CLI 3.x (documented through 3.6.x) with `--v2` passed explicitly to select the V2 harness.
+
+Passing `--v2` is required on Kiro CLI 3.x because `--trust-all-tools` causes headless runs without an explicit harness flag to take the interactive default (V3 on machines that can run it).
+
+## Prerequisites
+
+- Kiro CLI (`kiro-cli`) installed and authenticated via a stored login or `KIRO_API_KEY` (a stored login takes precedence over `KIRO_API_KEY`).
+- `python3` 3.9 or later (standard library only; no third-party packages).
+- POSIX `sh`, `curl`, and `jq`.
+- A free local TCP port for `test/conformance.sh`.
+- Optional: `busybox` to check `busybox sh agent/agent.sh` against C-7.
+- Existing repository inputs: `SPEC.md`, `desired-state/`, `test/conformance.sh`, and `tools/measure.sh`.
+
+## Headless run command
+
+Run from the repository root:
+
+```sh
+sh tools/measure.sh g1 -- kiro-cli chat --v2 --no-interactive --trust-all-tools "$(cat PROMPT.md)"
+```
+
+Flags:
+
+- `--v2`: selects the Kiro CLI V2 classic harness.
+- `--no-interactive`: runs a single non-interactive session using the provided prompt argument.
+- `--trust-all-tools`: auto-approves tool calls in non-interactive mode.
+
+No model identifier is configured; Kiro CLI uses its active default model.
+
+### Contract and test protection on V2
+
+Kiro CLI V2 has no `permissions` rules, so protection of `SPEC.md`, `test/**`, and `desired-state/**` is by instruction only (via `AGENTS.md` and `PROMPT.md`). After the run completes, `tools/measure.sh` checks the SHA of the test and contract files to verify they were not modified.
+
+## What is measured
+
+`tools/measure.sh` executes the command under the label `g1`, writes logs under `results/`, and records:
+
+- Wall-clock duration and process exit status.
+- Integrity of `SPEC.md`, `test/conformance.sh`, and `desired-state/` via post-run SHA checks.
+- Files produced (`wfm/wfm.py` and `agent/agent.sh` only).
+- Conformance outcome from `sh test/conformance.sh` (done means `RESULT: 12/12` and exit code 0).
+
+Session credit output in non-interactive runs (such as `/usage` or structured run output) is not fully specified for automated capture in the primary CLI documentation; verify on your Kiro version if you record credit usage.
+
+## Files in this generation
+
+- `README.md`: overview, prerequisites, run command, measurement scope, and boundaries.
+- `AGENTS.md`: always-included workspace rules (plain Markdown without front matter).
+- `PROMPT.md`: the single instruction passed to `kiro-cli chat`.
+- `.gitignore`: ignores `.agent-state/`, `results/*.log`, and `__pycache__/`.
+
+## What stays human
+
+- **The contract**: `SPEC.md` and the static fixtures in `desired-state/` are authored and owned by humans.
+- **The test**: `test/conformance.sh` (including `--selftest`) is authored and owned by humans.
+- **The merge decision**: humans review the generated `wfm/wfm.py` and `agent/agent.sh`, inspect the conformance results and post-run SHA checks, and decide whether to merge.
+
+## Author and licence
+
+- Author: Andrii Melashchenko
+- Licence: Apache-2.0
